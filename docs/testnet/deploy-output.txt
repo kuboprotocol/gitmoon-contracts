@@ -1,0 +1,59 @@
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Deploy complete
+
+ℹ [deployed] registry
+ℹ   Contract ID: CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD
+ℹ [deployed] releases
+ℹ   Contract ID: CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX
+ℹ [deployed] rewards
+ℹ   Contract ID: CB5JXDEBPEVR5YTOZVPYUB2DOYR2APWCKT2RXU4YZMWKNTGXNNBQE5XY
+ℹ Artifacts updated: caatinga.artifacts.json
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+
+✔ Wire complete
+ℹ   registry.repo_count
+ℹ   releases.registry
+ℹ   rewards.registry
+ℹ   rewards.releases
+ℹ   rewards.token
+Warning: @stellar/stellar-sdk 17.5.0 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+Warning: @stellar/stellar-sdk 17.5.0 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+Warning: @stellar/stellar-sdk 17.5.0 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+
+✔ Bindings generated
+ℹ   registry → ./bindings/registry
+ℹ   releases → ./bindings/releases
+ℹ   rewards → ./bindings/rewards
+
+ℹ Next:
+ℹ   npm run dev

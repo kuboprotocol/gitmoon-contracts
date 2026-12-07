@@ -1,0 +1,76 @@
+{
+  "project": "gitmoon-contracts",
+  "networks": [
+    {
+      "network": "testnet",
+      "contracts": [
+        {
+          "name": "registry",
+          "deployed": true,
+          "contractId": "CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD",
+          "wasmHash": "6f7fce723bc2277b33f180eb01b441c666e3bd18de7b9e603a2b03418ef3e76a",
+          "deployedAt": "2026-12-07T22:49:22.153Z",
+          "dependencies": [],
+          "bindings": {
+            "contractName": "registry",
+            "status": "fresh",
+            "outputDir": "/home/runner/work/gitmoon-contracts/gitmoon-contracts/bindings/registry",
+            "marker": {
+              "version": 1,
+              "contractId": "CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD",
+              "wasmHash": "6f7fce723bc2277b33f180eb01b441c666e3bd18de7b9e603a2b03418ef3e76a",
+              "network": "testnet",
+              "generatedAt": "2026-12-07T22:49:42.598Z"
+            }
+          }
+        },
+        {
+          "name": "releases",
+          "deployed": true,
+          "contractId": "CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX",
+          "wasmHash": "2bb4f145966e65d6ff996d3f77a1f40b34dfb36657d513e365ffec4d87702a99",
+          "deployedAt": "2026-12-07T22:49:32.178Z",
+          "dependencies": [
+            "registry"
+          ],
+          "bindings": {
+            "contractName": "releases",
+            "status": "fresh",
+            "outputDir": "/home/runner/work/gitmoon-contracts/gitmoon-contracts/bindings/releases",
+            "marker": {
+              "version": 1,
+              "contractId": "CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX",
+              "wasmHash": "2bb4f145966e65d6ff996d3f77a1f40b34dfb36657d513e365ffec4d87702a99",
+              "network": "testnet",
+              "generatedAt": "2026-12-07T22:49:42.588Z"
+            }
+          }
+        },
+        {
+          "name": "rewards",
+          "deployed": true,
+          "contractId": "CB5JXDEBPEVR5YTOZVPYUB2DOYR2APWCKT2RXU4YZMWKNTGXNNBQE5XY",
+          "wasmHash": "29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f",
+          "deployedAt": "2026-12-07T22:49:39.766Z",
+          "dependencies": [
+            "registry",
+            "releases"
+          ],
+          "bindings": {
+            "contractName": "rewards",
+            "status": "fresh",
+            "outputDir": "/home/runner/work/gitmoon-contracts/gitmoon-contracts/bindings/rewards",
+            "marker": {
+              "version": 1,
+              "contractId": "CB5JXDEBPEVR5YTOZVPYUB2DOYR2APWCKT2RXU4YZMWKNTGXNNBQE5XY",
+              "wasmHash": "29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f",
+              "network": "testnet",
+              "generatedAt": "2026-12-07T22:49:42.572Z"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "zk": []
+}

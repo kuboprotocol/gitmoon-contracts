@@ -1,0 +1,8 @@
+✔ Project: gitmoon-contracts
+
+ℹ Network: testnet (flag)
+ℹ CONTRACT  CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ────────  ───────────  ─────────  ────────  ────────  ──────────────────
+ℹ registry  CCVMS…GJVD   6f7fce72   ✓         fresh     —
+ℹ releases  CAUKU…2ZKX   2bb4f145   ✓         fresh     registry
+ℹ rewards   CB5JX…E5XY   29504568   ✓         fresh     registry, releases

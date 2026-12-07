@@ -1,10 +1,86 @@
 {
   "project": "gitmoon-contracts",
-  "version": 2,
   "networks": {
     "testnet": {
-      "contracts": {},
-      "dependencyGraph": {}
+      "contracts": {
+        "registry": {
+          "contractId": "CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD",
+          "wasmHash": "6f7fce723bc2277b33f180eb01b441c666e3bd18de7b9e603a2b03418ef3e76a",
+          "deployedAt": "2026-12-07T22:49:22.153Z",
+          "sourcePath": "./contracts/registry",
+          "wasmPath": "./target/wasm32v1-none/release/gitmoon_registry.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "admin": "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L"
+          },
+          "metadata": {
+            "gitCommit": "2cac40a473dfd9078ea2b60d8146c6dab850b04f",
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-07T22:49:22.152Z",
+            "checksum": "6f7fce723bc2277b33f180eb01b441c666e3bd18de7b9e603a2b03418ef3e76a"
+          }
+        },
+        "releases": {
+          "contractId": "CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX",
+          "wasmHash": "2bb4f145966e65d6ff996d3f77a1f40b34dfb36657d513e365ffec4d87702a99",
+          "deployedAt": "2026-12-07T22:49:32.178Z",
+          "sourcePath": "./contracts/releases",
+          "wasmPath": "./target/wasm32v1-none/release/gitmoon_releases.wasm",
+          "dependencies": [
+            "registry"
+          ],
+          "resolvedDeployArgs": {
+            "admin": "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L",
+            "registry": "CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD"
+          },
+          "metadata": {
+            "gitCommit": "2cac40a473dfd9078ea2b60d8146c6dab850b04f",
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-07T22:49:32.177Z",
+            "checksum": "2bb4f145966e65d6ff996d3f77a1f40b34dfb36657d513e365ffec4d87702a99"
+          }
+        },
+        "rewards": {
+          "contractId": "CB5JXDEBPEVR5YTOZVPYUB2DOYR2APWCKT2RXU4YZMWKNTGXNNBQE5XY",
+          "wasmHash": "29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f",
+          "deployedAt": "2026-12-07T22:49:39.766Z",
+          "sourcePath": "./contracts/rewards",
+          "wasmPath": "./target/wasm32v1-none/release/gitmoon_rewards.wasm",
+          "dependencies": [
+            "registry",
+            "releases"
+          ],
+          "resolvedDeployArgs": {
+            "admin": "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L",
+            "registry": "CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD",
+            "releases": "CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX",
+            "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          },
+          "metadata": {
+            "gitCommit": "2cac40a473dfd9078ea2b60d8146c6dab850b04f",
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-07T22:49:39.765Z",
+            "checksum": "29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f"
+          }
+        }
+      },
+      "dependencyGraph": {
+        "registry": [],
+        "releases": [
+          "registry"
+        ],
+        "rewards": [
+          "registry",
+          "releases"
+        ]
+      }
     }
-  }
+  },
+  "version": 2
 }

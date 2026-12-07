@@ -1,0 +1,114 @@
+
+== maintainer: GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L
+
+== repo: kuboprotocol/gitmoon-1796683785  version: v0.1.0  sha256: 29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f
+
+== 1) registry.register
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Invoke complete
+
+ℹ Contract: registry
+ℹ Method: register
+
+ℹ ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 9f5ce0aa814a513b042037e265e131d4e28f4b1154a06234a76bd166c930b4e0
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/9f5ce0aa814a513b042037e265e131d4e28f4b1154a06234a76bd166c930b4e0
+📅 CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD - Success - Event: RepoRegistered (repo_registered), repo: "kuboprotocol/gitmoon-1796683785", maintainer: "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L"
+
+
+== registry.maintainer
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Read complete
+
+ℹ Contract: registry
+ℹ Method: maintainer
+
+ℹ "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L"
+
+== 2) releases.publish  (releases -> registry.assert_maintainer)
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Invoke complete
+
+ℹ Contract: releases
+ℹ Method: publish
+
+ℹ ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 67c4ac89e4089da699721a440823d558c194d892fd9f5956e59bd9cb6839bf6e
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/67c4ac89e4089da699721a440823d558c194d892fd9f5956e59bd9cb6839bf6e
+📅 CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX - Success - Event: ReleasePublished (release_published), repo: "kuboprotocol/gitmoon-1796683785", version: "v0.1.0", hash: "29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f", publisher: "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L"
+
+
+== 3) releases.verify (expect true)
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Read complete
+
+ℹ Contract: releases
+ℹ Method: verify
+
+ℹ true
+✔ Expect passed for releases.verify
+
+== 3b) releases.verify with a wrong hash (expect false)
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Read complete
+
+ℹ Contract: releases
+ℹ Method: verify
+
+ℹ false
+✔ Expect passed for releases.verify
+
+== releases.latest
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Read complete
+
+ℹ Contract: releases
+ℹ Method: latest
+
+ℹ {"hash":"29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f","ledger":6132030,"publisher":"GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L","timestamp":1796683799,"version":"v0.1.0"}
+
+== 4) rewards.balance (pool is empty until someone funds it with USDC)
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Read complete
+
+ℹ Contract: rewards
+ℹ Method: balance
+
+ℹ "0"
+
+== 4b) rewards.pay must FAIL with InsufficientBalance (rewards -> registry -> releases -> pool check)
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Command failed: stellar contract invoke --id CB5JXDEBPEVR5YTOZVPYUB2DOYR2APWCKT2RXU4YZMWKNTGXNNBQE5XY --source-account deployer --send=no --network testnet -- pay --maintainer GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L --repo kuboprotocol/gitmoon-1796683785 --contributor GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L --amount 1 --version v0.1.0
+
+  Code: CAATINGA_INVOKE_FAILED
+
+  Hint: ❌ error: transaction simulation failed: HostError: Error(Contract, #3)
+──────────────────────────────────────────────────
+
+OK: payout rejected as expected (empty pool)
+
+== done

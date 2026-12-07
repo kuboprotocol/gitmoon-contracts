@@ -1,7 +1,7 @@
 
-== maintainer: GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L
+== maintainer: GAPXOGQWNW7RW6T22QBZAJQS5QWPINV4Q5PJIEJYOEWOLKDOSBVZB277
 
-== repo: kuboprotocol/gitmoon-1796683785  version: v0.1.0  sha256: 29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f
+== repo: kuboprotocol/gitmoon-1796684081  version: v0.1.0  sha256: 29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f
 
 == 1) registry.register
 ℹ Network: testnet (flag)
@@ -13,11 +13,11 @@ Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding wit
 ℹ Method: register
 
 ℹ ℹ️  Simulating transaction…
-ℹ️  Signing transaction: 9f5ce0aa814a513b042037e265e131d4e28f4b1154a06234a76bd166c930b4e0
+ℹ️  Signing transaction: 2066993bc5e0d594accea5407fe75e720c207520005aa4a49afeed9a10a2c27f
 🌎 Sending transaction…
 ✅ Transaction submitted successfully!
-🔗 https://stellar.expert/explorer/testnet/tx/9f5ce0aa814a513b042037e265e131d4e28f4b1154a06234a76bd166c930b4e0
-📅 CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD - Success - Event: RepoRegistered (repo_registered), repo: "kuboprotocol/gitmoon-1796683785", maintainer: "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L"
+🔗 https://stellar.expert/explorer/testnet/tx/2066993bc5e0d594accea5407fe75e720c207520005aa4a49afeed9a10a2c27f
+📅 CDSHOOH3QMRVZ4EWZE3JLLKU6JBPLUME7HWYHZJUIELVIM4FAWZAXGRI - Success - Event: RepoRegistered (repo_registered), repo: "kuboprotocol/gitmoon-1796684081", maintainer: "GAPXOGQWNW7RW6T22QBZAJQS5QWPINV4Q5PJIEJYOEWOLKDOSBVZB277"
 
 
 == registry.maintainer
@@ -29,7 +29,7 @@ Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding wit
 ℹ Contract: registry
 ℹ Method: maintainer
 
-ℹ "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L"
+ℹ "GAPXOGQWNW7RW6T22QBZAJQS5QWPINV4Q5PJIEJYOEWOLKDOSBVZB277"
 
 == 2) releases.publish  (releases -> registry.assert_maintainer)
 ℹ Network: testnet (flag)
@@ -41,11 +41,11 @@ Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding wit
 ℹ Method: publish
 
 ℹ ℹ️  Simulating transaction…
-ℹ️  Signing transaction: 67c4ac89e4089da699721a440823d558c194d892fd9f5956e59bd9cb6839bf6e
+ℹ️  Signing transaction: 4342bb2c75b6ee19fcaa1d69e00fa3b071eb939ce95059e8a47b965ef4c17e9b
 🌎 Sending transaction…
 ✅ Transaction submitted successfully!
-🔗 https://stellar.expert/explorer/testnet/tx/67c4ac89e4089da699721a440823d558c194d892fd9f5956e59bd9cb6839bf6e
-📅 CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX - Success - Event: ReleasePublished (release_published), repo: "kuboprotocol/gitmoon-1796683785", version: "v0.1.0", hash: "29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f", publisher: "GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L"
+🔗 https://stellar.expert/explorer/testnet/tx/4342bb2c75b6ee19fcaa1d69e00fa3b071eb939ce95059e8a47b965ef4c17e9b
+📅 CBHBMDOD6G7RSNDDPU4SMKWLAF37NVJYL6HHX7VT4AEQHM3ESECINODV - Success - Event: ReleasePublished (release_published), repo: "kuboprotocol/gitmoon-1796684081", version: "v0.1.0", hash: "29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f", publisher: "GAPXOGQWNW7RW6T22QBZAJQS5QWPINV4Q5PJIEJYOEWOLKDOSBVZB277"
 
 
 == 3) releases.verify (expect true)
@@ -81,7 +81,7 @@ Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding wit
 ℹ Contract: releases
 ℹ Method: latest
 
-ℹ {"hash":"29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f","ledger":6132030,"publisher":"GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L","timestamp":1796683799,"version":"v0.1.0"}
+ℹ {"hash":"29504568da68019d02aa28b8119e329cd34945e5fd682818be50c1ed5f464b5f","ledger":6132088,"publisher":"GAPXOGQWNW7RW6T22QBZAJQS5QWPINV4Q5PJIEJYOEWOLKDOSBVZB277","timestamp":1796684089,"version":"v0.1.0"}
 
 == 4) rewards.balance (pool is empty until someone funds it with USDC)
 ℹ Network: testnet (flag)
@@ -102,7 +102,7 @@ Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding wit
 ──────────────────────────────────────────────────
   ✖ Error
 ──────────────────────────────────────────────────
-  Command failed: stellar contract invoke --id CB5JXDEBPEVR5YTOZVPYUB2DOYR2APWCKT2RXU4YZMWKNTGXNNBQE5XY --source-account deployer --send=no --network testnet -- pay --maintainer GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L --repo kuboprotocol/gitmoon-1796683785 --contributor GAZE3EVIXTTNR6PWPEBFJ4NL7YLUBL5ACSOYNQ5U5PZ2CG6WICU6KW3L --amount 1 --version v0.1.0
+  Command failed: stellar contract invoke --id CC47WOSPCNR76YYUMSHLXI3MJOB2MRRP43FK5Q4GQSOY3QAO2GF3YU62 --source-account deployer --send=no --network testnet -- pay --maintainer GAPXOGQWNW7RW6T22QBZAJQS5QWPINV4Q5PJIEJYOEWOLKDOSBVZB277 --repo kuboprotocol/gitmoon-1796684081 --contributor GAPXOGQWNW7RW6T22QBZAJQS5QWPINV4Q5PJIEJYOEWOLKDOSBVZB277 --amount 1 --version v0.1.0
 
   Code: CAATINGA_INVOKE_FAILED
 
@@ -110,5 +110,60 @@ Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding wit
 ──────────────────────────────────────────────────
 
 OK: payout rejected as expected (empty pool)
+✅ Key saved with alias contributor in "/home/runner/.config/stellar/identity/contributor.toml"
+✅ Account contributor funded on "Test SDF Network ; September 2015"
+
+== 5a) trustlines for testnet USDC (maintainer + contributor)
+ℹ️  Signing transaction: bf5757fe2237a6cdc161b99bcc142659de2a274034f08b1f7ed49bd854132aff
+ℹ️  Signing transaction: c59df65924ac37ffcd678b0ef0f218b64de7ceb89ea232b5cee9c8abd81b2dfe
+
+== 5b) swap 50 XLM -> USDC on the testnet SDEX
+ℹ️  Signing transaction: cfc8dd0ebbfbc2e09d2592359e77fb6c5c2dc2a6123eb80ca1903dc90e9bbbf2
+maintainer USDC: "1209916969"
+
+== 5c) rewards.fund 5 USDC into the repo pool (rewards -> registry.is_registered -> USDC.transfer)
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Invoke complete
+
+ℹ Contract: rewards
+ℹ Method: fund
+
+ℹ "50000000"
+
+== 5d) rewards.pay 2 USDC to the contributor for v0.1.0 (rewards -> registry -> releases -> USDC)
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Invoke complete
+
+ℹ Contract: rewards
+ℹ Method: pay
+
+ℹ "30000000"
+
+== 5e) results
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Read complete
+
+ℹ Contract: rewards
+ℹ Method: balance
+
+ℹ "30000000"
+✔ Expect passed for rewards.balance
+ℹ Network: testnet (flag)
+Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
+  Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.
+✔ Read complete
+
+ℹ Contract: rewards
+ℹ Method: earned
+
+ℹ "20000000"
+✔ Expect passed for rewards.earned
+contributor GATEUKJ26RB3AEIL5WTSKDXR23OH2JYOFPFBOY3GQTEFKR3M2FXEUOGS USDC (stroops): "20000000"
 
 == done

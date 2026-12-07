@@ -14,11 +14,11 @@ Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding wit
 ✔ Deploy complete
 
 ℹ [deployed] registry
-ℹ   Contract ID: CCVMSOSX7DT34U6HQLGCGTPGP7V5JPY27YAXVZIOH5CKJY2HLANLGJVD
+ℹ   Contract ID: CDSHOOH3QMRVZ4EWZE3JLLKU6JBPLUME7HWYHZJUIELVIM4FAWZAXGRI
 ℹ [deployed] releases
-ℹ   Contract ID: CAUKUIAS5FYNZTNYNNKEQR5PAZKH2BPM2C5XBJP4O3EBUF5V54JZ2ZKX
+ℹ   Contract ID: CBHBMDOD6G7RSNDDPU4SMKWLAF37NVJYL6HHX7VT4AEQHM3ESECINODV
 ℹ [deployed] rewards
-ℹ   Contract ID: CB5JXDEBPEVR5YTOZVPYUB2DOYR2APWCKT2RXU4YZMWKNTGXNNBQE5XY
+ℹ   Contract ID: CC47WOSPCNR76YYUMSHLXI3MJOB2MRRP43FK5Q4GQSOY3QAO2GF3YU62
 ℹ Artifacts updated: caatinga.artifacts.json
 Warning: Stellar CLI 30.0.1 is newer than the last-tested 28.0.0; proceeding without compatibility guarantees.
   Pin Stellar CLI to the last-tested version, or update Caatinga after re-running the parser fixtures.

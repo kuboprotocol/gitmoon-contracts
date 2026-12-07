@@ -8,7 +8,7 @@ three Soroban contracts that call each other, deployed and wired with
 
 Built for the **Caatinga Bounties — Multi-Contract & Composable DeFi** track.
 
-**Demo video** (2:43, English captions): [docs/demo/gitmoon-caatinga-demo.mp4](docs/demo/gitmoon-caatinga-demo.mp4) —
+**Demo video** (2:54, English voiceover + captions): [docs/demo/gitmoon-caatinga-demo-voice.mp4](docs/demo/gitmoon-caatinga-demo-voice.mp4) (silent captions-only cut: [gitmoon-caatinga-demo.mp4](docs/demo/gitmoon-caatinga-demo.mp4)) —
 architecture, `cargo test` (24/24), `ctg deploy` / `ctg wire` / `ctg status`, and the testnet run
 register → publish → verify → rejected payout on an empty pool → fund 5 USDC → pay 2 USDC, with the
 stellar.expert transactions. Every terminal line in the video comes from [`docs/testnet/`](docs/testnet/) or the CI logs.

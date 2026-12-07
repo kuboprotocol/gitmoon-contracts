@@ -1,0 +1,82 @@
+name: testnet deploy (Caatinga)
+
+# Manual, reproducible clean deploy to Stellar testnet:
+# fresh identity funded by friendbot -> ctg build -> ctg deploy (full graph) -> ctg wire -> ctg status -> demo.
+# No secrets are used: the deployer key is generated inside the runner and discarded.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Redeploy even if caatinga.artifacts.json already has testnet IDs"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  STELLAR_CLI_VERSION: "30.0.1"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+      - name: Stellar CLI
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL "https://github.com/stellar/stellar-cli/releases/download/v${STELLAR_CLI_VERSION}/stellar-cli-${STELLAR_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C "$HOME/.local/bin" stellar
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install Caatinga
+        run: npm install --no-audit --no-fund
+      - name: Fresh testnet identity (friendbot)
+        run: |
+          stellar keys generate deployer --network testnet --fund
+          echo "DEPLOYER=$(stellar keys address deployer)" >> "$GITHUB_ENV"
+          stellar keys address deployer
+      - name: Reset artifacts for a clean deploy
+        if: ${{ inputs.force }}
+        run: git checkout -- caatinga.artifacts.json && node -e "const f='caatinga.artifacts.json';const a=JSON.parse(require('fs').readFileSync(f));a.networks.testnet={contracts:{},dependencyGraph:{}};require('fs').writeFileSync(f,JSON.stringify(a,null,2)+'\n')"
+      - name: ctg doctor
+        run: npx ctg doctor --network testnet --source deployer || true
+      - name: ctg build
+        run: npx ctg build
+      - name: ctg deploy (full graph, dependency order)
+        run: npx ctg deploy --network testnet --source deployer -y 2>&1 | tee deploy-output.txt
+      - name: ctg wire
+        run: npx ctg wire --network testnet --source deployer -y 2>&1 | tee wire-output.txt
+      - name: ctg status
+        run: |
+          npx ctg status --network testnet 2>&1 | tee status-output.txt
+          npx ctg status --network testnet --json > status.json || true
+      - name: Demo (register -> publish -> verify, cross-contract)
+        run: bash scripts/demo-testnet.sh 2>&1 | tee demo-output.txt
+      - name: Save outputs
+        run: |
+          mkdir -p docs/testnet
+          cp deploy-output.txt wire-output.txt status-output.txt demo-output.txt docs/testnet/
+          cp status.json docs/testnet/ || true
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/testnet/deployed-at.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: testnet-run
+          path: |
+            caatinga.artifacts.json
+            docs/testnet/
+            bindings/
+      - name: Commit artifacts back (Caatinga state lives in git)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add caatinga.artifacts.json docs/testnet bindings || true
+          git commit -m "testnet: Caatinga deploy artifacts [skip ci]" || echo "nothing to commit"
+          git push || echo "push skipped"

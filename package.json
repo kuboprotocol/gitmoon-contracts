@@ -1,0 +1,22 @@
+{
+  "name": "gitmoon-contracts",
+  "private": true,
+  "type": "module",
+  "description": "GitMoon on Stellar: Soroban registry, releases and USDC rewards, orchestrated with Caatinga",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "doctor": "ctg doctor --network testnet",
+    "build": "ctg build",
+    "test": "cargo test --workspace",
+    "deploy:testnet": "ctg deploy --network testnet --source ${CTG_SOURCE:-deployer} -y",
+    "wire:testnet": "ctg wire --network testnet --source ${CTG_SOURCE:-deployer} -y",
+    "status:testnet": "ctg status --network testnet",
+    "smoke:testnet": "ctg smoke --network testnet --source ${CTG_SOURCE:-deployer}",
+    "demo:testnet": "bash scripts/demo-testnet.sh"
+  },
+  "devDependencies": {
+    "@caatinga/cli": "3.14.1",
+    "@caatinga/core": "3.14.1",
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}

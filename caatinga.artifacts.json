@@ -1,0 +1,10 @@
+{
+  "project": "gitmoon-contracts",
+  "version": 2,
+  "networks": {
+    "testnet": {
+      "contracts": {},
+      "dependencyGraph": {}
+    }
+  }
+}

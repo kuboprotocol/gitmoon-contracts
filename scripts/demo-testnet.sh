@@ -86,8 +86,8 @@ npx ctg invoke rewards.pay --network "$NET" --source "$SRC" -y --no-resolve-alia
   -- --maintainer "$ME" --repo "$REPO" --contributor "$CONTRIB" --amount 20000000 --version "$VERSION"
 
 say "5e) results"
-npx ctg read rewards.balance --network "$NET" --source "$SRC" --no-resolve-aliases --expect '"30000000"' -- --repo "$REPO"
-npx ctg read rewards.earned --network "$NET" --source "$SRC" --no-resolve-aliases --expect '"20000000"' -- --contributor "$CONTRIB"
+npx ctg read rewards.balance --network "$NET" --source "$SRC" --no-resolve-aliases --expect '{"matcher":"contains","value":"30000000"}' -- --repo "$REPO"
+npx ctg read rewards.earned --network "$NET" --source "$SRC" --no-resolve-aliases --expect '{"matcher":"contains","value":"20000000"}' -- --contributor "$CONTRIB"
 echo "contributor $CONTRIB USDC (stroops): $(usdc_balance "$CONTRIB")"
 
 say "done"

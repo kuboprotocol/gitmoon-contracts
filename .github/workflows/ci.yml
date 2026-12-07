@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+defaults:
+  run:
+    shell: bash -euo pipefail {0}
+
 env:
   STELLAR_CLI_VERSION: "30.0.1"
 

@@ -64,6 +64,8 @@ fn full_flow_registry_releases_rewards() {
     assert_eq!(t.usdc.balance(&t.funder), 500_0000000);
 
     let left = t.rw.pay(&t.alice, &t.repo, &t.carol, &120_0000000, &t.v1);
+    // Capture the auth tree of the payout before any other call replaces it.
+    let auths = t.env.auths();
     assert_eq!(left, 380_0000000);
     assert_eq!(t.usdc.balance(&t.carol), 120_0000000);
     assert_eq!(t.rw.balance(&t.repo), 380_0000000);
@@ -71,7 +73,6 @@ fn full_flow_registry_releases_rewards() {
     assert_eq!(t.rw.earned(&t.carol), 120_0000000);
 
     // auth tree for the payout: rewards.pay -> registry.assert_maintainer
-    let auths = t.env.auths();
     assert_eq!(auths.len(), 1);
     let (who, inv) = &auths[0];
     assert_eq!(who, &t.alice);

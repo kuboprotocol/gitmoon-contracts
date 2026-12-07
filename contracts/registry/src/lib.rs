@@ -7,6 +7,7 @@
 //! is picked up by every dependent contract at once.
 
 use soroban_sdk::{
+    ContractExecutable,
     contract, contracterror, contractevent, contractimpl, contracttype, panic_with_error, Address,
     BytesN, Env, String,
 };
@@ -169,7 +170,7 @@ impl Registry {
     pub fn upgrade(env: Env, new_wasm_hash: BytesN<32>) {
         let admin: Address = env.storage().instance().get(&DataKey::Admin).unwrap();
         admin.require_auth();
-        env.deployer().update_current_contract(new_wasm_hash);
+        env.deployer().update_current_contract(ContractExecutable::Wasm(new_wasm_hash));
     }
 }
 

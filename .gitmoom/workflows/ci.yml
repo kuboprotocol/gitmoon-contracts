@@ -1,6 +1,6 @@
 # CI dos contratos do GitMoon (Soroban) no GitMoon Action, sem GitHub Actions.
 # Equivale ao .github/workflows/ci.yml: cargo test + build WASM com o Stellar CLI. O motor não traz Rust na
-# imagem: o rustup e o Stellar CLI ficam no cache do repositório ($GITMOON_CACHE_DIR) depois da primeira vez.
+# imagem: o rustup e o Stellar CLI (não o target/, para não encher o volume) ficam no cache do repositório ($GITMOON_CACHE_DIR) depois da primeira vez.
 # Os .wasm e o sha256 aparecem no log (o motor não guarda artefatos deste workflow).
 name: ci
 on:
@@ -26,7 +26,6 @@ jobs:
           "$CARGO_HOME/bin/rustup" target add wasm32v1-none
           echo "RUSTUP_HOME=$RUSTUP_HOME" >> "$GITHUB_ENV"
           echo "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"
-          echo "CARGO_TARGET_DIR=$GITMOON_CACHE_DIR/target" >> "$GITHUB_ENV"
           echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
           "$CARGO_HOME/bin/rustc" --version
       - name: Unit + cross-contract tests
@@ -46,5 +45,5 @@ jobs:
         run: |
           set -euo pipefail
           stellar contract build
-          ls -la "$CARGO_TARGET_DIR"/wasm32v1-none/release/*.wasm
-          sha256sum "$CARGO_TARGET_DIR"/wasm32v1-none/release/*.wasm
+          ls -la target/wasm32v1-none/release/*.wasm
+          sha256sum target/wasm32v1-none/release/*.wasm

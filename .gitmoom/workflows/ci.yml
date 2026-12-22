@@ -1,0 +1,50 @@
+# CI dos contratos do GitMoon (Soroban) no GitMoon Action, sem GitHub Actions.
+# Equivale ao .github/workflows/ci.yml: cargo test + build WASM com o Stellar CLI. O motor não traz Rust na
+# imagem: o rustup e o Stellar CLI ficam no cache do repositório ($GITMOON_CACHE_DIR) depois da primeira vez.
+# Os .wasm e o sha256 aparecem no log (o motor não guarda artefatos deste workflow).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    name: cargo test + wasm build
+    timeout-minutes: 40
+    env:
+      STELLAR_CLI_VERSION: "30.0.1"
+    steps:
+      - name: Rust toolchain
+        run: |
+          set -euo pipefail
+          export RUSTUP_HOME="$GITMOON_CACHE_DIR/rustup" CARGO_HOME="$GITMOON_CACHE_DIR/cargo"
+          if [ ! -x "$CARGO_HOME/bin/rustup" ]; then
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
+          fi
+          "$CARGO_HOME/bin/rustup" default stable
+          "$CARGO_HOME/bin/rustup" target add wasm32v1-none
+          echo "RUSTUP_HOME=$RUSTUP_HOME" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_DIR=$GITMOON_CACHE_DIR/target" >> "$GITHUB_ENV"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          "$CARGO_HOME/bin/rustc" --version
+      - name: Unit + cross-contract tests
+        run: |
+          set -euo pipefail
+          cargo test --workspace 2>&1 | tee test-output.txt
+      - name: Stellar CLI
+        run: |
+          set -euo pipefail
+          BIN="$GITMOON_CACHE_DIR/stellar-$STELLAR_CLI_VERSION"
+          if [ ! -x "$BIN/stellar" ]; then
+            mkdir -p "$BIN"
+            curl -sSL "https://github.com/stellar/stellar-cli/releases/download/v${STELLAR_CLI_VERSION}/stellar-cli-${STELLAR_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C "$BIN" stellar
+          fi
+          echo "$BIN" >> "$GITHUB_PATH"
+      - name: Build WASM (stellar contract build)
+        run: |
+          set -euo pipefail
+          stellar contract build
+          ls -la "$CARGO_TARGET_DIR"/wasm32v1-none/release/*.wasm
+          sha256sum "$CARGO_TARGET_DIR"/wasm32v1-none/release/*.wasm

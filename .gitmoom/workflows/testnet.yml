@@ -1,0 +1,112 @@
+# Deploy dos contratos na testnet Stellar (Caatinga) no GitMoon Action, sem GitHub Actions. Equivale ao
+# .github/workflows/testnet.yml, com duas diferenças:
+# 1. modo "ensaio" (padrão): instala tudo, gera uma identidade local SEM friendbot, roda ctg doctor/build/status e
+#    monta os resultados, sem deploy, wire nem demo (nada vai para a rede). modo "testnet": o fluxo completo do GitHub
+#    (identidade nova financiada pelo friendbot, gratuito; a chave nasce e morre no job).
+# 2. O resultado vai para o GitMoon, nunca para o GitHub: artefato do motor "testnet-run.zip" e, se existir o segredo
+#    GITMOON_CONTRACTS_PUSH_TOKEN (chave GitMoon só deste repositório), commit no branch "testnet/caatinga" do GitMoon
+#    (branch que não existe no GitHub, então o espelho não o apaga). No ensaio o envio é só "git push --dry-run".
+name: testnet deploy (Caatinga)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "ensaio (sem rede, padrão) ou testnet (deploy real via friendbot)"
+        default: ensaio
+      force:
+        description: "Redeploy mesmo se caatinga.artifacts.json já tem IDs da testnet (true/false)"
+        default: "false"
+jobs:
+  deploy:
+    name: Caatinga na testnet
+    timeout-minutes: 45
+    env:
+      STELLAR_CLI_VERSION: "30.0.1"
+      MODO: ${{ inputs.modo }}
+      FORCE: ${{ inputs.force }}
+    steps:
+      - name: Rust toolchain (cache do repositório)
+        run: |
+          set -euo pipefail
+          case "$MODO" in ensaio|testnet) ;; *) echo "modo inválido: $MODO"; exit 1;; esac
+          export RUSTUP_HOME="$GITMOON_CACHE_DIR/rustup" CARGO_HOME="$GITMOON_CACHE_DIR/cargo"
+          [ -x "$CARGO_HOME/bin/rustup" ] || curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
+          "$CARGO_HOME/bin/rustup" default stable
+          "$CARGO_HOME/bin/rustup" target add wasm32v1-none
+          echo "RUSTUP_HOME=$RUSTUP_HOME" >> "$GITHUB_ENV"; echo "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"; echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          # identidade do stellar CLI dentro do job (não no cache)
+          echo "STELLAR_CONFIG_HOME=$PWD/.stellar-job" >> "$GITHUB_ENV"
+      - name: Stellar CLI
+        run: |
+          set -euo pipefail
+          BIN="$GITMOON_CACHE_DIR/stellar-$STELLAR_CLI_VERSION"
+          if [ ! -x "$BIN/stellar" ]; then mkdir -p "$BIN"; curl -sSL "https://github.com/stellar/stellar-cli/releases/download/v${STELLAR_CLI_VERSION}/stellar-cli-${STELLAR_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C "$BIN" stellar; fi
+          echo "$BIN" >> "$GITHUB_PATH"
+      - name: Install Caatinga
+        run: npm install --no-audit --no-fund
+      - name: Identidade
+        run: |
+          set -euo pipefail
+          if [ "$MODO" = testnet ]; then stellar keys generate deployer --network testnet --fund
+          else stellar keys generate deployer --network testnet; echo "ensaio: identidade local, sem friendbot"; fi
+          stellar keys address deployer
+      - name: Reset artifacts for a clean deploy
+        run: |
+          [ "$FORCE" = true ] || { echo "force=false"; exit 0; }
+          node -e "const f='caatinga.artifacts.json';const a=JSON.parse(require('fs').readFileSync(f));a.networks.testnet={contracts:{},dependencyGraph:{}};require('fs').writeFileSync(f,JSON.stringify(a,null,2)+'\n')"
+      - name: ctg doctor
+        run: npx ctg doctor --network testnet --source deployer || true
+      - name: ctg build
+        run: npx ctg build
+      - name: ctg deploy + wire + demo (só no modo testnet)
+        run: |
+          set -euo pipefail
+          if [ "$MODO" != testnet ]; then
+            echo "ensaio: deploy, wire e demo pulados (nada enviado à rede)" | tee deploy-output.txt wire-output.txt demo-output.txt
+            exit 0
+          fi
+          npx ctg deploy --network testnet --source deployer -y 2>&1 | tee deploy-output.txt
+          npx ctg wire --network testnet --source deployer -y 2>&1 | tee wire-output.txt
+          bash scripts/demo-testnet.sh 2>&1 | tee demo-output.txt
+      - name: ctg status
+        run: |
+          npx ctg status --network testnet 2>&1 | tee status-output.txt || true
+          npx ctg status --network testnet --json > status.json || true
+      - name: Resultados (artefato do motor)
+        run: |
+          set -euo pipefail
+          mkdir -p docs/testnet
+          cp deploy-output.txt wire-output.txt status-output.txt demo-output.txt docs/testnet/
+          cp status.json docs/testnet/ || true
+          echo "$MODO" > docs/testnet/modo.txt
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/testnet/deployed-at.txt
+          zip -qr "$GITMOON_ARTIFACTS/testnet-run.zip" caatinga.artifacts.json docs/testnet bindings
+          ls -la "$GITMOON_ARTIFACTS"
+      - name: Enviar ao GitMoon (branch testnet/caatinga)
+        env:
+          PUSH_TOKEN: ${{ secrets.GITMOON_CONTRACTS_PUSH_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -n "$PUSH_TOKEN" ] || { echo "Sem GITMOON_CONTRACTS_PUSH_TOKEN: resultado só como artefato do motor."; exit 0; }
+          B=testnet/caatinga
+          git config user.name "GitMoon Action"; git config user.email "action@gitmoon.dev"
+          git checkout -q -B "$B"
+          git add -f caatinga.artifacts.json docs/testnet bindings || true
+          git commit -qm "testnet ($MODO): Caatinga deploy artifacts [skip ci]" || echo "nothing to commit"
+          R="https://x:${PUSH_TOKEN}@gitmoon.dev/kuboprotocol/gitmoon-contracts.git"
+          if [ "$MODO" = testnet ]; then git push -q --force "$R" "HEAD:refs/heads/$B" 2>&1 | sed "s/${PUSH_TOKEN}/***/g"
+          else git push --dry-run --force "$R" "HEAD:refs/heads/$B" 2>&1 | sed "s/${PUSH_TOKEN}/***/g"; fi
+          echo "ok: $B ($MODO)"
+  limpar:
+    name: Limpar o checkout
+    needs: deploy
+    if: always()
+    steps:
+      - name: Limpar
+        run: |
+          rm -rf .stellar-job node_modules target
+          git checkout -q -- . 2>/dev/null || true
+          git checkout -q --detach 2>/dev/null || true
+          git branch -D testnet/caatinga 2>/dev/null || true
+          git clean -qfd
+          git status --short | head -20
